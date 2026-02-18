@@ -1,0 +1,315 @@
+/* ========================================
+   TLTS Dashboard - Dark Theme
+   Modern Glassmorphism Design System
+   ======================================== */
+
+/* Google Fonts - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   CSS Variables - Design Tokens
+   ======================================== */
+:root {
+  /* Dark Theme Colors */
+  --primary-gradient: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  /* subtle dark gradient */
+  --success-gradient: linear-gradient(135deg, #0f5132 0%, #198754 100%);
+  /* dark green */
+  --danger-gradient: linear-gradient(135deg, #842029 0%, #dc3545 100%);
+  /* dark red */
+  --info-gradient: linear-gradient(135deg, #0d6efd 0%, #5a9cff 100%);
+  /* dark blue */
+  --warning-gradient: linear-gradient(135deg, #b8860b 0%, #e0a800 100%);
+  /* dark amber */
+
+  /* Shadow System */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.3);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --blur-amount: 12px;
+
+  /* Transitions */
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Text */
+  --text-primary: #e0e0e0;
+  --text-muted: #a0a0a0;
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #111;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--glass-bg) !important;
+}
+
+/* Schedule List Items */
+.schedule-item {
+  border-left: 4px solid var(--info-gradient);
+  padding: 1rem;
+  transition: var(--transition-base);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 0.75rem;
+}
+
+.schedule-item:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow-md);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.schedule-item.reason-maintenance {
+  border-left-color: #0f5132;
+}
+
+.schedule-item.reason-refill {
+  border-left-color: #b8860b;
+}
+
+.schedule-item.reason-produksi {
+  border-left-color: #0d6efd;
+}
+
+.schedule-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  margin-bottom: 0.25rem;
+}
+
+.schedule-item-info {
+  font-size: 0.8rem;
+  color: #a0a0a0;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  margin-top: auto;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .control-panel {
+    padding: 1rem;
+  }
+
+  .main-card .card-header {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 0.875rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .item-card {
+    padding: 0.75rem;
+  }
+
+  .item-card .card-title {
+    font-size: 0.9rem;
+  }
+
+  .item-card .card-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* Status Indicators */
+.status-on {
+  color: #0f5132;
+  font-weight: 700;
+}
+
+.status-off {
+  color: #842029;
+  font-weight: 700;
+}
+
+.hm-warning {
+  color: #b8860b;
+  font-weight: 700;
+}
+
+.hm-danger {
+  color: #842029;
+  font-weight: 700;
+}
+
+/* Utility Classes */
+.text-gradient-primary {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+}
+
+.shadow-custom-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-custom-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-custom-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadow-custom-xl {
+  box-shadow: var(--shadow-xl);
+}
+
+/* ========================================
+   Modal Improvements for Dark Theme
+   ======================================== */
+.modal-content {
+  background: #1a1a1a;
+  border: 2px solid #444;
+  color: var(--text-primary);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  border-bottom: 2px solid #444;
+}
+
+.modal-title {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.modal-title i {
+  color: #4fc3f7;
+}
+
+.modal-body {
+  background: #1a1a1a;
+  color: #e0e0e0;
+  padding: 1.5rem;
+}
+
+.modal-body .form-label {
+  color: #f0f0f0 !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-footer {
+  background: #1a1a1a;
+  border-top: 2px solid #444;
+}
+
+.btn-close {
+  filter: invert(1) brightness(1.5);
+  opacity: 0.8;
+}
+
+.btn-close:hover {
+  opacity: 1;
+}/* Modal form label - BRIGHT and READABLE */
+.modal-body .form-label {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.modal-body {
+  background: #1a1a1a;
+  color: #e0e0e0;
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  background: #1a1a1a;
+  border-top: 2px solid #444;
+}

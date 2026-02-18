@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TLTS Dashboard{% endblock %}</title>
+
+    <!-- Bootstrap 5.3.2 Local -->
+    <link rel="stylesheet" href="../static/vendor/bootstrap/bootstrap.min.css">
+
+    <!-- Bootstrap Icons Local -->
+    <link rel="stylesheet" href="../static/vendor/bootstrap-icons/bootstrap-icons.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/form_labels.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navbar with Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-lightning-charge-fill"></i>
+                TLTS Dashboard
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="/">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'tl_list' %}active{% endif %}" href="/tl-list">
+                            <i class="bi bi-list-ul"></i> Daftar TL
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'schedule_page' %}active{% endif %}"
+                            href="/schedule">
+                            <i class="bi bi-calendar-check"></i> Schedule
+                        </a>
+                    </li>
+                </ul>
+
+                {% block navbar_content %}{% endblock %}
+
+                <!-- Right Side Controls -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Dummy Data Toggle -->
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleDummy" role="switch">
+                        <label class="form-check-label" for="toggleDummy">Dummy Data</label>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="btn btn-sm theme-toggle-btn" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Refresh Button -->
+                    <button class="btn btn-sm refresh-btn" id="refreshRxBtn">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+
+                    <!-- Logout Button (visible when authenticated) -->
+                    <button class="btn btn-sm btn-outline-light d-none" id="logoutBtn" title="Logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+
+                    <span id="refreshStatus" class="small"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container-fluid mt-5 pt-4 mb-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-auto py-3">
+        <div class="container">
+            <p class="mb-0">
+                <i class="bi bi-c-circle"></i> 2025 TLTS Dashboard - Advanced Monitoring System
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.2 JS Bundle Local -->
+    <script src="../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+    <!-- Theme Handler -->
+    <script src="../static/js/theme.js"></script>
+
+    <!-- Auth Handler -->
+    <script src="../static/js/auth.js"></script>
+
+    <!-- Common JS -->
+    <script src="../static/js/common.js"></script>
+
+    <!-- Page-specific scripts -->
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

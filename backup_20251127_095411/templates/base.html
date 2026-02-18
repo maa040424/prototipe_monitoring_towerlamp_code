@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TLTS Dashboard{% endblock %}</title>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-lightning-charge-fill"></i>
+                TLTS Dashboard
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="/">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'tl_list' %}active{% endif %}" href="/tl-list">
+                            <i class="bi bi-list-ul"></i> Daftar TL
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'schedule_page' %}active{% endif %}"
+                            href="/schedule">
+                            <i class="bi bi-calendar-check"></i> Schedule
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Side Controls -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Dummy Data Toggle -->
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleDummy" role="switch">
+                        <label class="form-check-label text-light" for="toggleDummy">
+                            Dummy Data
+                        </label>
+                    </div>
+
+                    <!-- Refresh Button -->
+                    <button class="btn btn-light btn-sm" id="refreshRxBtn">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+
+                    <span id="refreshStatus" class="text-muted small"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container-fluid mt-4 mb-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>
+                <i class="bi bi-c-circle"></i> 2025 TLTS Dashboard - Advanced Monitoring System
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.2 JS Bundle Local -->
+    <script src="../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+    <!-- Common JS -->
+    <script src="../static/js/common.js"></script>
+
+    <!-- Page-specific scripts -->
+    {% block scripts %}{% endblock %}
+
+    </body>
+
+</html>

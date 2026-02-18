@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Management - TLTS{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Create Schedule Form -->
+    <div class="col-12 col-lg-4">
+        <div class="card main-card">
+            <div class="card-header header-success">
+                <i class="bi bi-calendar-plus"></i>
+                Buat Schedule Baru
+            </div>
+            <div class="card-body">
+                <!-- Alert Messages Area -->
+                <div id="scheduleAlerts"></div>
+
+                <form id="createScheduleForm">
+                    <div class="mb-3">
+                        <label for="scheduleTlId" class="form-label">TL ID</label>
+                        <select class="form-select" id="scheduleTlId" required>
+                            <option value="">Pilih TL...</option>
+                            <!-- Populated dynamically via JavaScript -->
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="scheduleTlName" class="form-label">Nama TL</label>
+                        <input type="text" class="form-control" id="scheduleTlName" readonly required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="schedulePerson" class="form-label">Penanggung Jawab</label>
+                        <input type="text" class="form-control" id="schedulePerson" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="scheduleStartDate" class="form-label">Tanggal Mulai</label>
+                        <input type="date" class="form-control" id="scheduleStartDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="scheduleEndDate" class="form-label">Tanggal Selesai</label>
+                        <input type="date" class="form-control" id="scheduleEndDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="scheduleReason" class="form-label">Alasan</label>
+                        <select class="form-select" id="scheduleReason" required>
+                            <option value="">Pilih Alasan</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Refill Fuel">Refill Fuel</option>
+                            <option value="Produksi">Produksi</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gradient-success w-100">
+                        <i class="bi bi-check-circle"></i> Buat Schedule
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule List -->
+    <div class="col-12 col-lg-8">
+        <div class="card main-card">
+            <div class="card-header header-info">
+                <i class="bi bi-clock-history"></i>
+                Daftar Schedule (<span id="scheduleCount">0</span>)
+            </div>
+            <div class="card-body">
+                <div id="schedulesList">
+                    <!-- Schedule items will be dynamically inserted here -->
+                    <div class="text-center text-muted">
+                        <em>Tidak ada schedule</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Schedule Modal -->
+<div class="modal fade" id="editScheduleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-glass">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil-square"></i> Edit Schedule
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editScheduleForm">
+                    <input type="hidden" id="editScheduleId">
+                    <div class="mb-3">
+                        <label for="editScheduleTlId" class="form-label">TL ID</label>
+                        <select class="form-select" id="editScheduleTlId" required>
+                            <option value="">Pilih TL...</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editScheduleTlName" class="form-label">Nama TL</label>
+                        <input type="text" class="form-control" id="editScheduleTlName" readonly required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editSchedulePerson" class="form-label">Penanggung Jawab</label>
+                        <input type="text" class="form-control" id="editSchedulePerson" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editScheduleStartDate" class="form-label">Tanggal Mulai</label>
+                        <input type="date" class="form-control" id="editScheduleStartDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editScheduleEndDate" class="form-label">Tanggal Selesai</label>
+                        <input type="date" class="form-control" id="editScheduleEndDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editScheduleReason" class="form-label">Alasan</label>
+                        <select class="form-select" id="editScheduleReason" required>
+                            <option value="">Pilih Alasan</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Refill Fuel">Refill Fuel</option>
+                            <option value="Produksi">Produksi</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-gradient-primary" id="updateScheduleBtn">
+                    <i class="bi bi-check-circle"></i> Update
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="../static/js/schedule.js"></script>
+{% endblock %}

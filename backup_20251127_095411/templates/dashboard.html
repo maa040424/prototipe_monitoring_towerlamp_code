@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - TLTS Monitoring{% endblock %}
+
+{% block content %}
+<!-- Control Panel -->
+<div class="control-panel mb-4">
+    <div class="row g-3 align-items-center">
+        <!-- Serial Port Controls -->
+        <div class="col-12 col-lg-6">
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="bi bi-usb-symbol"></i>
+                </span>
+                <select class="form-select" id="serialPortSelect">
+                    <option value="">Pilih Port...</option>
+                </select>
+                <button class="btn btn-outline-info" id="scanPortBtn" title="Scan Ports">
+                    <i class="bi bi-arrow-repeat"></i> Scan
+                </button>
+                <button class="btn btn-gradient-success" id="openPortBtn">
+                    <i class="bi bi-play-fill"></i> Open
+                </button>
+                <button class="btn btn-gradient-danger" id="closePortBtn">
+                    <i class="bi bi-stop-fill"></i> Close
+                </button>
+            </div>
+            <small id="serialStatus" class="text-muted"></small>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="col-12 col-lg-6">
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-lightning-fill"></i></div>
+                        <div class="stat-value" id="totalTL">0</div>
+                        <div class="stat-label">Total TL</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-success">
+                        <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+                        <div class="stat-value" id="onlineTL">0</div>
+                        <div class="stat-label">Online</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-danger">
+                        <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                        <div class="stat-value" id="hmPriorityCount">0</div>
+                        <div class="stat-label">HM Priority</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-warning">
+                        <div class="stat-icon"><i class="bi bi-fuel-pump-fill"></i></div>
+                        <div class="stat-value" id="lowFuelCount">0</div>
+                        <div class="stat-label">Low Fuel</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HM (Prioritas) Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card main-card">
+            <div class="card-header header-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                HM (Prioritas) - Memerlukan Perhatian
+            </div>
+            <div class="card-body">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3" id="hmCards">
+                    <!-- HM Cards will be dynamically inserted here -->
+                    <div class="col-12 text-center text-muted">
+                        <em>Tidak ada TL dengan HM tinggi</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Online TL Section -->
+<div class="row">
+    <div class="col-12">
+        <div class="card main-card">
+            <div class="card-header header-success">
+                <i class="bi bi-check-circle-fill"></i>
+                Tower Lamp Online (Aktif)
+            </div>
+            <div class="card-body">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3" id="onlineTLCards">
+                    <!-- Online TL Cards will be dynamically inserted here -->
+                    <div class="col-12 text-center text-muted">
+                        <div class="loading">Memuat data...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="../static/js/dashboard.js"></script>
+{% endblock %}

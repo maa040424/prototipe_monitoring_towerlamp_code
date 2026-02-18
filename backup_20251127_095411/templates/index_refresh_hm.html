@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TLTS Dashboard - Modern Monitoring System</title>
+
+    <!-- Bootstrap 5.3.2 Local -->
+    <link rel="stylesheet" href="../static/vendor/bootstrap/bootstrap.min.css">
+
+    <!-- Bootstrap Icons Local -->
+    <link rel="stylesheet" href="../static/vendor/bootstrap-icons/bootstrap-icons.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar - Glassmorphism -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-lightning-charge-fill"></i>
+                TLTS Dashboard
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="ms-auto d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <!-- Search Bar -->
+                    <div class="d-none d-lg-block">
+                        <input type="text" class="form-control" id="searchTL" placeholder="Cari TL..."
+                            style="max-width: 250px;">
+                    </div>
+
+                    <!-- Refresh RX Button -->
+                    <button class="btn btn-light" id="refreshRxBtn">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh RX
+                    </button>
+
+                    <!-- Refresh Status -->
+                    <span id="refreshStatus" class="text-muted small"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Control Panel -->
+    <div class="container-fluid">
+        <div class="control-panel">
+            <div class="row g-3 align-items-center">
+                <!-- Dummy Data Toggles -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleDummy" role="switch">
+                        <label class="form-check-label" for="toggleDummy">
+                            Tampilkan Dummy Data
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleClientOverride" role="switch">
+                        <label class="form-check-label" for="toggleClientOverride">
+                            Tampilkan Dummy (Client Override)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Serial Port Controls -->
+                <div class="col-12 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-usb-symbol"></i>
+                        </span>
+                        <input type="text" class="form-control" id="serialPortName"
+                            placeholder="Nama Port (e.g., COM3)">
+                        <button class="btn btn-gradient-success" id="openPortBtn">
+                            <i class="bi bi-play-fill"></i> Open
+                        </button>
+                        <button class="btn btn-gradient-danger" id="closePortBtn">
+                            <i class="bi bi-stop-fill"></i> Close
+                        </button>
+                    </div>
+                    <small id="serialStatus" class="text-muted"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4 mb-4">
+        <div class="row g-4">
+
+            <!-- HM (Prioritas) Section - Full Width -->
+            <div class="col-12">
+                <div class="card main-card">
+                    <div class="card-header header-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        HM (Prioritas)
+                    </div>
+                    <div class="card-body">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3" id="hmCards">
+                            <!-- HM Cards will be dynamically inserted here -->
+                            <div class="col-12 text-center text-muted">
+                                <em>Memuat data HM...</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar TL Section - 8 Columns on Desktop -->
+            <div class="col-12 col-lg-8">
+                <div class="card main-card">
+                    <div class="card-header header-primary">
+                        <i class="bi bi-list-ul"></i>
+                        Daftar TL
+                    </div>
+                    <div class="card-body">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="tlCards">
+                            <!-- TL Cards will be dynamically inserted here -->
+                            <div class="col-12 text-center text-muted">
+                                <em>Memuat data TL...</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedules Area - 4 Columns on Desktop -->
+            <div class="col-12 col-lg-4">
+
+                <!-- Card 1: Jadwal & Maintenance -->
+                <div class="card main-card mb-4">
+                    <div class="card-header header-success">
+                        <i class="bi bi-calendar-check"></i>
+                        Jadwal &amp; Maintenance
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-gradient-success w-100 mb-3" data-bs-toggle="modal"
+                            data-bs-target="#createScheduleModal">
+                            <i class="bi bi-plus-circle"></i> Buat Schedule Baru
+                        </button>
+
+                        <!-- Alert Messages Area -->
+                        <div id="scheduleAlerts"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Upcoming Schedules -->
+                <div class="card main-card">
+                    <div class="card-header header-info">
+                        <i class="bi bi-clock-history"></i>
+                        Upcoming Schedules
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="schedulesList">
+                            <!-- Schedule items will be dynamically inserted here -->
+                            <div class="list-group-item text-center text-muted">
+                                <em>Tidak ada schedule</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>
+                <i class="bi bi-c-circle"></i> 2025 TLTS Dashboard - Advanced Monitoring System
+            </p>
+        </div>
+    </footer>
+
+    <!-- Create Schedule Modal -->
+    <div class="modal fade" id="createScheduleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-glass">
+                    <h5 class="modal-title">
+                        <i class="bi bi-calendar-plus"></i> Buat Schedule Baru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createScheduleForm">
+                        <div class="mb-3">
+                            <label for="scheduleTlId" class="form-label">TL ID</label>
+                            <select class="form-select" id="scheduleTlId" required>
+                                <option value="">Pilih TL...</option>
+                                <!-- Populated dynamically via JavaScript -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleTlName" class="form-label">Nama TL</label>
+                            <input type="text" class="form-control" id="scheduleTlName" readonly required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="schedulePerson" class="form-label">Penanggung Jawab</label>
+                            <input type="text" class="form-control" id="schedulePerson" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleStartDate" class="form-label">Tanggal Mulai</label>
+                            <input type="date" class="form-control" id="scheduleStartDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleEndDate" class="form-label">Tanggal Selesai</label>
+                            <input type="date" class="form-control" id="scheduleEndDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduleReason" class="form-label">Alasan</label>
+                            <select class="form-select" id="scheduleReason" required>
+                                <option value="">Pilih Alasan</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Refill Fuel">Refill Fuel</option>
+                                <option value="Produksi">Produksi</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-gradient-success" id="submitScheduleBtn">
+                        <i class="bi bi-check-circle"></i> Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Schedule Modal -->
+    <div class="modal fade" id="editScheduleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-glass">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square"></i> Edit Schedule
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editScheduleForm">
+                        <input type="hidden" id="editScheduleId">
+                        <div class="mb-3">
+                            <label for="editScheduleTlId" class="form-label">TL ID</label>
+                            <select class="form-select" id="editScheduleTlId" required>
+                                <option value="">Pilih TL...</option>
+                                <!-- Populated dynamically via JavaScript -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScheduleTlName" class="form-label">Nama TL</label>
+                            <input type="text" class="form-control" id="editScheduleTlName" readonly required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editSchedulePerson" class="form-label">Penanggung Jawab</label>
+                            <input type="text" class="form-control" id="editSchedulePerson" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScheduleStartDate" class="form-label">Tanggal Mulai</label>
+                            <input type="date" class="form-control" id="editScheduleStartDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScheduleEndDate" class="form-label">Tanggal Selesai</label>
+                            <input type="date" class="form-control" id="editScheduleEndDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editScheduleReason" class="form-label">Alasan</label>
+                            <select class="form-select" id="editScheduleReason" required>
+                                <option value="">Pilih Alasan</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Refill Fuel">Refill Fuel</option>
+                                <option value="Produksi">Produksi</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-gradient-primary" id="updateScheduleBtn">
+                        <i class="bi bi-check-circle"></i> Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.2 JS Bundle Local -->
+    <script src="../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+
+    <!-- Custom App JS -->
+    <script src="../static/js/app.js"></script>
+
+</body>
+
+</html>

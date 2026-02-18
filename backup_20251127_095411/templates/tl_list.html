@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Tower Lamp - TLTS{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Panel -->
+<div class="control-panel mb-4">
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control" id="searchTL" placeholder="Cari TL berdasarkan ID atau Nama...">
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" id="statusFilter">
+                <option value="">Semua Status</option>
+                <option value="ON">ON</option>
+                <option value="OFF">OFF</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" id="hmFilter">
+                <option value="">Semua HM</option>
+                <option value="low">HM < 4000</option>
+                <option value="high">HM ≥ 4000</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" id="sortBy">
+                <option value="id">Sort by ID</option>
+                <option value="hm">Sort by HM</option>
+                <option value="fuel">Sort by Fuel</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <button class="btn btn-gradient-info w-100" id="clearFilters">
+                <i class="bi bi-x-circle"></i> Clear Filters
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TL Cards Grid -->
+<div class="row">
+    <div class="col-12">
+        <div class="card main-card">
+            <div class="card-header header-primary">
+                <i class="bi bi-list-ul"></i>
+                Daftar Tower Lamp (<span id="tlCount">0</span>)
+            </div>
+            <div class="card-body">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3" id="tlCards">
+                    <!-- TL Cards will be dynamically inserted here -->
+                    <div class="col-12 text-center text-muted">
+                        <em>Memuat data TL...</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="../static/js/tl_list.js"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+﻿/* Form Labels - Putih Tulang untuk readability */
+.modal-body .form-label {
+  color: #faf8f0 !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  color: #faf8f0 !important;
+}
+
+.modal-body .form-control::placeholder {
+  color: #999 !important;
+}
